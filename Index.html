@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Musetti App</title>
+  <script src="https://unpkg.com/jspdf@latest/dist/jspdf.umd.min.js"></script>
+</head>
+<body style="font-family: Arial; padding:20px">
+
+<h1 style="color:#E30613">App Musetti</h1>
+
+<label>Kg:</label><br> <input id="kg" type="number" value="100"><br><br>
+
+<label>Prezzo:</label><br> <input id="prezzo" type="number" value="24"><br><br>
+
+<button onclick="calcola()">Calcola</button> <button onclick="pdf()">Scarica PDF</button>
+
+<h2>Risultati</h2>
+<p id="ricavi"></p>
+<p id="margine"></p>
+
+<script>
+function calcola() {
+  let kg = document.getElementById('kg').value;
+  let prezzo = document.getElementById('prezzo').value;
+
+  let ricavi = kg * prezzo;
+  let costo = kg * 10;
+  let margine = ricavi - costo;
+
+  document.getElementById('ricavi').innerText = "Ricavi: € " + ricavi;
+  document.getElementById('margine').innerText = "Margine: € " + margine;
+}
+
+function pdf() {
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF();
+
+  doc.text("Scheda Musetti", 10, 10);
+  doc.text(document.getElementById('ricavi').innerText, 10, 20);
+  doc.text(document.getElementById('margine').innerText, 10, 30);
+
+  doc.save("scheda.pdf");
+}
+</script>
+
+</body>
+</html>
